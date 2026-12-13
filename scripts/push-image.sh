@@ -20,7 +20,7 @@ echo "Building images (linux/arm64)…"
 docker build --platform linux/arm64 -t aventiq-workspace-base:latest images/base
 docker build --platform linux/arm64 -t aventiq-challenge-sample:latest images/challenge-sample
 
-echo "Pushing to $REPO_URI:$TAG…"
+echo "Pushing to ${REPO_URI}:${TAG}…"
 aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 docker tag aventiq-challenge-sample:latest "$REPO_URI:$TAG"
 docker push "$REPO_URI:$TAG"
