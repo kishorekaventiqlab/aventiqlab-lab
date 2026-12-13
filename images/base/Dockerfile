@@ -21,6 +21,9 @@ EXPOSE 8080
 
 # Auth is off on purpose: the task is only reachable from the session router,
 # which enforces access. Never expose this port directly.
+# --idle-timeout-seconds is a backstop: if code-server sees no activity it
+# exits, the container ends and Fargate stops the task (the reaper normally
+# stops it first).
 ENTRYPOINT ["dumb-init", "code-server"]
 CMD ["--bind-addr", "0.0.0.0:8080", \
      "--auth", "none", \
@@ -29,4 +32,5 @@ CMD ["--bind-addr", "0.0.0.0:8080", \
      "--disable-workspace-trust", \
      "--disable-getting-started-override", \
      "--disable-proxy", \
+     "--idle-timeout-seconds", "1800", \
      "/home/coder/project"]

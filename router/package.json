@@ -1,0 +1,23 @@
+{
+  "name": "aventiq-workspace-router",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Session API and authenticating reverse proxy for per-learner code-server tasks",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-ecs": "^3.1189.0",
+    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "http-proxy": "^1.18.1"
+  },
+  "devDependencies": {
+    "@types/http-proxy": "^1.17.17",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.0"
+  }
+}
