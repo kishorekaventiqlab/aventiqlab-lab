@@ -59,6 +59,11 @@ on its own when they leave.
 - **The router is generic.** Only `POST /api/sessions` (who may start which
   challenge) and the launch page need to change to use the AventiqLab login.
   The token → cookie → proxy flow can stay as is.
+- **The workspace address is tied to one browser.** The cookie lives in the window
+  that opened the launch link; pasting `/s/<id>/?folder=…` into another window
+  (e.g. Incognito) gives "Not signed in". Correct behavior, but confusing: the
+  AventiqLab UI should always open workspaces through a fresh signed link, and the
+  403 page should explain this and link back.
 - **Per-challenge image = per-challenge task definition** (or a task definition
   per size with the image chosen at start). The session API needs a `challengeId`.
 - **Before real learners:** egress allowlist, WAF, separate AWS account, save and
